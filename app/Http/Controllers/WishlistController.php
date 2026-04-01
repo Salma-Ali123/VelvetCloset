@@ -9,23 +9,13 @@ use Illuminate\Support\Facades\Auth;
 
 class WishlistController extends Controller
 {
-    // public function __construct()
-    // {
-    //     $this->middleware('auth');
-    // }
 
-    /**
-     * عرض صفحة المفضلة
-     */
     public function index()
     {
         $wishlist = Auth::user()->wishlist()->with('product')->get();
         return view('wishlist.index', compact('wishlist'));
     }
 
-    /**
-     * إضافة منتج إلى المفضلة
-     */
     public function add(Product $product)
     {
         $exists = Wishlist::where('user_id', Auth::id())
@@ -43,9 +33,6 @@ class WishlistController extends Controller
         return redirect()->back()->with('info', 'Product is already in your wishlist.');
     }
 
-    /**
-     * حذف منتج من المفضلة
-     */
     public function remove(Product $product)
     {
         Wishlist::where('user_id', Auth::id())
@@ -55,9 +42,6 @@ class WishlistController extends Controller
         return redirect()->back()->with('success', 'Product removed from wishlist.');
     }
 
-    /**
-     * تبديل الحالة (إضافة/حذف) - يدعم AJAX
-     */
     public function toggle(Product $product)
     {
         $wish = Wishlist::where('user_id', Auth::id())

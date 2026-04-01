@@ -6,7 +6,6 @@
 @section('content')
 <div class="cart-section py-5">
     <div class="container">
-        <!-- Page Header -->
         <div class="row mb-5">
             <div class="col-12 text-center">
                 <h1 class="cart-title">Shopping Cart</h1>
@@ -16,7 +15,6 @@
         </div>
 
         @if(empty($cart))
-            <!-- Empty Cart State -->
             <div class="empty-cart text-center py-5">
                 <div class="empty-cart-icon mb-4">
                     <i class="fas fa-shopping-bag fa-4x"></i>
@@ -29,7 +27,6 @@
             </div>
         @else
             <div class="row g-4">
-                <!-- Cart Items Table -->
                 <div class="col-lg-8">
                     <div class="cart-items-card">
                         <div class="cart-items-header">
@@ -162,40 +159,30 @@
         min-height: calc(100vh - 200px);
         padding: 60px 0;
     }
-
     /* Header Styles */
     .cart-title {
         font-family: 'Playfair Display', serif;
         font-size: 2.5rem;
         color: #7a281e;
         margin-bottom: 0.5rem;
-    }
-
-    .cart-divider {
+    }.cart-divider {
         width: 60px;
         height: 2px;
         background: #7a281e;
         margin: 1rem auto;
-    }
-
-    .cart-subtitle {
+    }.cart-subtitle {
         color: #8d6e63;
         font-size: 0.9rem;
     }
-
     /* Empty Cart */
     .empty-cart {
         background: white;
         border-radius: 20px;
         padding: 3rem;
         box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    }
-
-    .empty-cart-icon {
+    }.empty-cart-icon {
         color: #e0d5c0;
-    }
-
-    .btn-continue-shopping {
+    }.btn-continue-shopping {
         display: inline-block;
         background: #7a281e;
         color: white;
@@ -204,23 +191,18 @@
         text-decoration: none;
         font-weight: 500;
         transition: all 0.3s;
-    }
-
-    .btn-continue-shopping:hover {
+    }.btn-continue-shopping:hover {
         background: #5d1c14;
         color: white;
         transform: translateY(-2px);
     }
-
     /* Cart Items Card */
     .cart-items-card {
         background: white;
         border-radius: 20px;
         overflow: hidden;
         box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    }
-
-    .cart-items-header {
+    }.cart-items-header {
         background: #fef8f0;
         padding: 1rem 1.5rem;
         border-bottom: 1px solid #eee5d8;
