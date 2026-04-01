@@ -248,7 +248,7 @@
             
             <div class="row mt-5">
                 <div class="col-12 text-center">
-                    <a href="{{ route('products.index') }}" class="btn-view-all">View All Programs →</a>
+                    <a href="{{ route('products.index') }}" class="btn-view-all">View All Products →</a>
                 </div>
             </div>
         </div>

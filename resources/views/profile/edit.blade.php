@@ -1,5 +1,6 @@
 @extends('layouts.app')
 
+@section('headTitle' , 'My Profile')
 @section('title', 'My Profile')
 
 @section('content')
@@ -63,29 +64,21 @@
         font-size: 3rem;
         font-weight: bold;
         color: white;
-    }
-    
-    .stat-box {
+    }.stat-box {
         text-align: center;
         padding: 15px;
         background: #fefaf5;
         border-radius: 16px;
-    }
-    
-    .btn-outline-gold {
+    }.btn-outline-gold {
         border: 1px solid #c4a747;
         color: #c4a747;
         background: transparent;
         transition: all 0.3s;
         padding: 10px;
-    }
-    
-    .btn-outline-gold:hover {
+    }.btn-outline-gold:hover {
         background: #c4a747;
         color: white;
-    }
-    
-    hr {
+    }hr {
         border-top: 1px solid #e0d5c0;
     }
 </style>

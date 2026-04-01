@@ -43,15 +43,6 @@
         .title{
             color: #6B241E;
         }
-        .brand {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            padding: 1rem;
-            border-bottom: 1px solid #3e3c38;
-            margin-bottom: 1rem;
-        }
         .main-content {
             padding: 1.5rem;
         }
@@ -117,6 +108,14 @@
             background-color: #A79587;
             border-color: #A79587;
             color: white;
+        }.brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #FBFCEE;
+            letter-spacing: -0.5px;
+        }.brand span {
+            color: #2d2a24;
         }
     </style>
 </head>
@@ -126,7 +125,7 @@
             <!-- Sidebar -->
             <div class="col-md-3 col-lg-2 sidebar">
                 <div class="brand text-center py-3">
-                   <img src="{{ asset('images/logo.png') }}" alt="logo" class="img-fluid logo"> VELVET CLOSET
+                   <img src="{{ asset('images/logo.png') }}" alt="logo" class="img-fluid logo"> VELVET <span>CLOSET</span>
                 </div>
                 <nav class="nav flex-column">
                     <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">

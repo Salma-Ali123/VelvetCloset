@@ -17,7 +17,7 @@ class CartController extends Controller
     public function add(Request $request, $productId)
     {
         CartHelper::add($productId, $request->input('quantity', 1));
-        return redirect()->back()->with('success', 'Program added to cart!');
+        return redirect()->back()->with('success', 'Product added to cart!');
     }
 
     public function update(Request $request, $productId)

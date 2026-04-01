@@ -77,7 +77,7 @@
             top: -8px;
             right: -8px;
             background: var(--piege);
-            color: white;
+            color: var(--dark-red);
             font-size: 0.7rem;
             padding: 2px 6px;
             border-radius: 50%;
@@ -587,6 +587,54 @@
             background-color: #f5efe5;
             color: #c4a747;
         }
+        .custom-alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            min-width: 250px;
+            max-width: 350px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            animation: slideIn 0.4s ease;
+            z-index: 9999;
+        }
+
+        /* Success */
+        .custom-alert.success {
+            background: var(--piege);
+            color: var(--dark-red);
+            border-left: 5px solid var(--brand-tan);
+        }
+
+        /* Icon */
+        .custom-alert .icon {
+            font-size: 18px;
+        }
+
+        /* Close button */
+        .custom-alert .close {
+            margin-left: auto;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* Animation */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
     </style>
     @stack('styles')
 </head>
@@ -630,6 +678,19 @@
                             <span class="cart-badge" id="cartCount">{{ count(session('cart', [])) }}</span>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="{{ route('wishlist.index') }}">
+                            <i class="far fa-heart"></i>
+                            @auth
+                                @php
+                                    $wishlistCount = Auth::user()->wishlist()->count();
+                                @endphp
+                                @if($wishlistCount > 0)
+                                    <span class="cart-badge" id="wishlistCount">{{ $wishlistCount }}</span>
+                                @endif
+                            @endauth
+                        </a>
+                    </li>
                     <!-- Auth Buttons -->
                     @guest
                         <li class="nav-item">
@@ -670,11 +731,10 @@
     <!-- Main Content -->
     <main>
         @if(session('success'))
-            <div class="container mt-3">
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
+           <div class="custom-alert success" id="alertBox">
+                <span class="icon">✔</span>
+                <span class="msg">{{ session('success') }}</span>
+                <span class="close" onclick="closeAlert()">×</span>
             </div>
         @endif
         
@@ -720,7 +780,6 @@
                         <li><a href="{{ route('about') }}"><i class="fas fa-chevron-right"></i> About Us</a></li>
                         <li><a href="{{ route('products.index') }}"><i class="fas fa-chevron-right"></i> Products</a></li>
                         <li><a href="{{ route('contact') }}"><i class="fas fa-chevron-right"></i> Contact</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
                     </ul>
                 </div>
 
@@ -805,18 +864,17 @@
             })
         }
 
-        // Update Number Of Favorite
-        function updateFavoritesCount(count) {
-            const badge = document.getElementById('favoritesCount');
-            if (badge) badge.innerText = count;
+        function closeAlert() {
+            document.getElementById('alertBox').style.display = 'none';
         }
 
-        fetch(url, { method, headers }).then(response => response.json()).then(data => {
-            const newCount = data.status === 'added' ? 
-                (parseInt(badge.innerText) + 1) : 
-                (parseInt(badge.innerText) - 1);
-            updateFavoritesCount(newCount);
-        });
+        // Auto hide after 3 sec
+        setTimeout(() => {
+            let alert = document.getElementById('alertBox');
+            if(alert){
+                alert.style.display = 'none';
+            }
+        }, 3000);
     </script>
 </body>
 </html>

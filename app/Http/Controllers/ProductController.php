@@ -5,9 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Category;
-
-use App\Models\Favorite;
-use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
@@ -51,8 +49,12 @@ class ProductController extends Controller
         }
         $products = $query->paginate(12);
         $categories = Category::withCount('products')->get();
-        
-        return view('products.index', compact('products', 'categories'));
+
+        $wishlistIds = [];
+        if (Auth::check()) {
+            $wishlistIds = Auth::user()->wishlist()->pluck('product_id')->toArray();
+        }
+        return view('products.index', compact('products', 'categories', 'wishlistIds'));
     }
 
     public function show(Product $product)
@@ -62,8 +64,13 @@ class ProductController extends Controller
             ->latest()
             ->take(4)
             ->get();
-            
-        return view('products.show', compact('product', 'relatedProducts'));
+        
+        $inWishlist = false;
+        if (Auth::check()) {
+            $inWishlist = Auth::user()->wishlist()->where('product_id', $product->id)->exists();
+        }
+
+        return view('products.show', compact('product', 'relatedProducts', 'inWishlist'));
     }
 
     public function category(Category $category)
@@ -74,7 +81,10 @@ class ProductController extends Controller
             ->paginate(12);
             
         $categories = Category::withCount('products')->get();
-            
-        return view('products.index', compact('products', 'categories', 'category'));
+        $wishlistIds = [];
+        if (Auth::check()) {
+            $wishlistIds = Auth::user()->wishlist()->pluck('product_id')->toArray();
+        }
+        return view('products.index', compact('products', 'categories', 'category', 'wishlistIds'));
     }
 }

@@ -1,5 +1,6 @@
 @extends('layouts.app')
 
+@section('headTitle' , 'Products')
 @section('title', 'Our Collection')
 
 @section('content')
@@ -134,6 +135,7 @@
                 </div>
             @endforelse
         </div>
+
     </div>
 </div>
 
@@ -293,9 +295,11 @@
         font-weight: 600;
         letter-spacing: 1px;
         text-transform: uppercase;
+        z-index: 5;
     }
 
-    .favorite-btn {
+    /* Wishlist Button Styles */
+    .wishlist-btn {
         position: absolute;
         top: 15px;
         right: 15px;
@@ -311,19 +315,30 @@
         box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         transition: all 0.3s;
         z-index: 10;
+        text-decoration: none;
     }
 
-    .favorite-btn i {
+    .wishlist-btn i {
         font-size: 1.2rem;
         color: #ccc;
+        transition: color 0.3s;
     }
 
-    .favorite-btn.active i {
+    .wishlist-btn.active i {
         color: #ff4d4d;
     }
 
-    .favorite-btn:hover {
+    .wishlist-btn:hover {
         transform: scale(1.1);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .wishlist-btn:hover i {
+        color: #ff4d4d;
+    }
+
+    .wishlist-btn.active:hover i {
+        color: #ff6b6b;
     }
 
     .product-info {
@@ -463,105 +478,5 @@
     }
 </style>
 
-@push('scripts')
-<script>
-    function toggleFavorite(button, productId) {
-        @auth
-            const isActive = button.classList.contains('active');
-            const url = `/favorites/toggle/${productId}`;
-            
-            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-            button.disabled = true;
-            
-            fetch(url, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                button.innerHTML = '<i class="fas fa-heart"></i>';
-                button.disabled = false;
-                
-                if (data.status === 'added') {
-                    button.classList.add('active');
-                    showToast('Added to favorites!', 'success');
-                } else if (data.status === 'removed') {
-                    button.classList.remove('active');
-                    showToast('Removed from favorites!', 'success');
-                }
-                
-                const favCount = document.getElementById('favoritesCount');
-                if (favCount && data.count !== undefined) {
-                    favCount.innerText = data.count;
-                }
-            })
-            .catch(error => {
-                button.innerHTML = '<i class="fas fa-heart"></i>';
-                button.disabled = false;
-                showToast('Something went wrong!', 'error');
-            });
-        @else
-            window.location.href = "{{ route('login') }}";
-        @endauth
-    }
-    
-    function showToast(message, type) {
-        let toast = document.querySelector('.toast-notification');
-        if (toast) toast.remove();
-        
-        toast = document.createElement('div');
-        toast.className = `toast-notification ${type}`;
-        toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i><span>${message}</span>`;
-        document.body.appendChild(toast);
-        
-        setTimeout(() => toast.classList.add('show'), 100);
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 300);
-        }, 3000);
-    }
-</script>
 
-<style>
-    .toast-notification {
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        background: white;
-        padding: 12px 20px;
-        border-radius: 50px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-        transform: translateX(400px);
-        transition: transform 0.3s ease;
-        z-index: 9999;
-    }
-    
-    .toast-notification.show {
-        transform: translateX(0);
-    }
-    
-    .toast-notification.success {
-        border-left: 4px solid #28a745;
-    }
-    
-    .toast-notification.success i {
-        color: #28a745;
-    }
-    
-    .toast-notification.error {
-        border-left: 4px solid #dc3545;
-    }
-    
-    .toast-notification.error i {
-        color: #dc3545;
-    }
-</style>
-@endpush
 @endsection
